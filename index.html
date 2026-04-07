@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MarketEdge | Real Estate Intelligence, Not Guesswork</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    
+    <!-- Main Styles -->
+    <link rel="stylesheet" href="css/main.css">
+    
+    <!-- Chart.js for data viz -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    
+    <!-- Data Ticker Strip -->
+    <div class="data-ticker" id="live-ticker">
+        <div class="ticker-content">
+            <span class="ticker-item blink">LIVE</span>
+            <span class="ticker-item">Fetching latest metrics...</span>
+            <span class="ticker-item" id="ticker-zip">ZIP: --</span>
+            <span class="ticker-item" id="ticker-score">Heat Score: --</span>
+            <span class="ticker-item" id="ticker-zhvi">Median Value: --</span>
+            <span class="ticker-item" id="ticker-appr">1-Yr Appreciation: --</span>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container nav-content">
+            <div class="logo">
+                <svg class="logo-icon" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle; margin-right: 8px;">
+                    <path d="M4 21V6l7 7 7-7v15" stroke="var(--text-color)" />
+                    <path d="M2 19L22 3" stroke="var(--accent-color)" />
+                    <path d="M16 3h6v6" stroke="var(--accent-color)" />
+                </svg>
+                Market<span class="text-accent">Edge</span>
+            </div>
+            <div class="nav-links">
+                <a href="#features">What You Get</a>
+                <a href="#preview">Live Data</a>
+                <a href="#pricing">Pricing</a>
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle Dark/Light Mode">
+                    <svg class="sun-icon" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+                    <svg class="moon-icon" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" style="display:none;"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+                </button>
+            </div>
+            <a href="#contact" class="btn btn-primary nav-cta">Get Your Report</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero glass-section">
+        <div class="container hero-grid">
+            <div class="hero-content">
+                <div class="badge">Institutional Grade Data Engine</div>
+                <h1>Real Estate <span class="text-accent">Intelligence</span>, Not Guesswork.</h1>
+                <p>We index legal, public data centers and APIs to generate institutional-grade market heat reports for any ZIP code. Out-maneuver the competition.</p>
+                <div class="hero-actions">
+                    <a href="#contact" class="btn btn-primary btn-large">Order Batch Data</a>
+                    <a href="#pricing" class="btn btn-outline btn-large">View Pricing</a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <!-- Abstract visual element distinct from BrightRank -->
+                <div class="abstract-shape shape-1"></div>
+                <div class="abstract-shape shape-2"></div>
+                <div class="report-card preview-card">
+                    <div class="card-header">
+                        <h3>DALLAS, TX - 75201</h3>
+                        <span class="status-indicator live">Live Update</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="metric-large">
+                            <span class="metric-label">Proprietary Heat Score</span>
+                            <span class="metric-value id-heat-score" style="margin-bottom: 0px;">82<span class="small">/100</span></span>
+                        </div>
+                        
+                        <!-- Realtor Specific Micro-Metrics -->
+                        <div class="micro-metrics-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin: 20px 0; padding: 15px; background: rgba(255,255,255,0.03); border-radius: 8px; border: 1px solid rgba(255,255,255,0.05);">
+                            <div class="micro-item">
+                                <span class="micro-label" style="display: block; font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase;">1-Yr Appreciation</span>
+                                <span class="micro-val" style="font-weight: 600; font-size: 1.1rem; color: #4ade80;">↑ +5.4%</span>
+                            </div>
+                            <div class="micro-item">
+                                <span class="micro-label" style="display: block; font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase;">Median Income</span>
+                                <span class="micro-val" style="font-weight: 600; font-size: 1.1rem;">$114,200</span>
+                            </div>
+                            <div class="micro-item" style="grid-column: span 2;">
+                                <span class="micro-label" style="display: block; font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase;">Recommended Agent Strategy</span>
+                                <span class="micro-val" style="font-weight: 500; font-size: 0.95rem; color: var(--accent-color);">Target Absentee Owners & High-Equity Refi</span>
+                            </div>
+                        </div>
+
+                        <p class="insight id-market-summary" style="border-left: 3px solid var(--accent-color); padding-left: 10px; font-size: 0.85rem;"><strong>Analysis:</strong> Imminent Gentrification phase. High localized appreciation coupled with expanding median household income creates prime territory for aggressive buyer positioning.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section (Asymmetric Grid) -->
+    <section id="features" class="features section-padding">
+        <div class="container">
+            <div class="section-title">
+                <h2>What Do You Get?</h2>
+                <p>Actionable data merged from Zillow Research, US Census API, and FHFA records.</p>
+            </div>
+            <div class="asymmetric-grid">
+                <div class="feature-block block-large glass-card">
+                    <div class="icon" style="color: var(--accent-color);"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg></div>
+                    <h3>Zillow Appreciation Tracking</h3>
+                    <p>We hit the Zillow Data Center directly to track Year-over-Year and Month-over-Month home value (ZHVI) changes. Know exactly when a market is cooling off or heating up.</p>
+                </div>
+                <div class="feature-block block-tall glass-card">
+                    <div class="icon" style="color: var(--accent-color);"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+                    <h3>Census Demographic Shifts</h3>
+                    <p>We extract Median Household Income and Population data directly from the US Census API to give you insights into neighborhood gentrification and buying power.</p>
+                </div>
+                <div class="feature-block block-wide glass-card">
+                    <div class="icon" style="color: var(--accent-color);"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+                    <h3>Proprietary Heat Score</h3>
+                    <p>Stop guessing. Our algorithm merges housing trends and demographics to spit out a clear 0-100 score on whether it's a buyers or sellers market.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Preivew / Interactive Chart Section -->
+    <section id="preview" class="preview-section section-padding">
+        <div class="container">
+            <div class="section-title">
+                <h2>Live Data Explorer</h2>
+                <p>A sample of the intelligence you receive in your generated batch reports.</p>
+            </div>
+            <div class="chart-container glass-card">
+                <h3 id="chart-title">Market Trend Sample (ZHVI vs Demographics)</h3>
+                <canvas id="marketChart"></canvas>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing (Multiple Tiers) -->
+    <section id="pricing" class="pricing section-padding">
+        <div class="container">
+            <div class="section-title">
+                <h2>Simple, Brutal Pricing</h2>
+                <p>No MLS license needed. Just pure data value.</p>
+            </div>
+            <div class="pricing-grid">
+                
+                <div class="price-tier glass-card">
+                    <div class="tier-header">
+                        <h3>One-Off Batch</h3>
+                        <div class="price">$149<span class="period">/report</span></div>
+                        <p>Perfect for hyper-focused deep dives into a specific neighborhood.</p>
+                    </div>
+                    <ul class="features-list">
+                        <li>✔️ Full Zillow Research parsing</li>
+                        <li>✔️ Census API demographics</li>
+                        <li>✔️ Proprietary Market Heat Score</li>
+                        <li>✔️ Delivered in JSON & PDF</li>
+                        <li>❌ No automated updates</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-outline btn-full">Order Batch</a>
+                </div>
+
+                <div class="price-tier glass-card featured-tier">
+                    <div class="popular-badge">Most Popular</div>
+                    <div class="tier-header">
+                        <h3>Pro Subscription</h3>
+                        <div class="price">$99<span class="period">/mo</span></div>
+                        <p>Total market domination. Weekly localized updates straight to you.</p>
+                    </div>
+                    <ul class="features-list">
+                        <li>✔️ Everything in Batch</li>
+                        <li>✔️ Up to 10 ZIP codes tracked</li>
+                        <li>✔️ Weekly automated runs</li>
+                        <li>✔️ Historical trend database access</li>
+                        <li>✔️ Priority Data Delivery</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-primary btn-full">Subscribe Now</a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Lead Capture / Contact -->
+    <section id="contact" class="contact-section section-padding">
+        <div class="container form-container glass-card">
+            <h2>Ready to Outrank the Competition?</h2>
+            <p>Tell us target market and we'll send a sample market report.</p>
+            <!-- Formspree Integration (No backend needed) -->
+            <form action="https://formspree.io/f/placeholder" method="POST" class="lead-form">
+                <div class="form-group">
+                    <input type="text" name="name" placeholder="Your Name" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" name="email" placeholder="Your Email" required>
+                </div>
+                <div class="form-group">
+                    <input type="text" name="zipcode" placeholder="Target ZIP Code or City" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">Request Private Report</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-logo">
+                <svg class="logo-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle; margin-right: 4px;">
+                    <path d="M4 21V6l7 7 7-7v15" stroke="var(--text-color)" />
+                    <path d="M2 19L22 3" stroke="var(--accent-color)" />
+                    <path d="M16 3h6v6" stroke="var(--accent-color)" />
+                </svg> Market<span class="text-accent">Edge</span>
+            </div>
+            <div class="footer-copy">
+                &copy; 2026 MarketEdge. All rights reserved. Data sourced legally from public repositories.
+            </div>
+        </div>
+    </footer>
+
+    <!-- App Logic -->
+    <script src="js/app.js"></script>
+    <script src="js/charts.js"></script>
+</body>
+</html>
